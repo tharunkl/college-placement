@@ -1,0 +1,4 @@
+__pycache__/
+placement.db
+*.pyc
+.env

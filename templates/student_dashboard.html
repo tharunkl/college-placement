@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="header-content">
+            <h1>Student Dashboard</h1>
+            <nav>
+                <a href="/logout">Logout</a>
+                <a href="/">Home</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container dashboard-container">
+        <section class="panel welcome-panel">
+            <h2>Welcome, {{ user }}!</h2>
+            <p>Explore the latest placement opportunities below.</p>
+        </section>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="message">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <section class="panel jobs-panel">
+            <div class="panel-header">
+                <h2>Available Jobs</h2>
+            </div>
+            <ul class="job-list">
+                {% for job in jobs %}
+                    <li>
+                        <div>
+                            <strong>{{ job[1] }}</strong>
+                            <p>{{ job[2] }}</p>
+                        </div>
+                        {% if job[0] in applied_jobs %}
+                            <span class="status-pill">Applied</span>
+                        {% else %}
+                            <form method="post" action="/apply/{{ job[0] }}">
+                                <button class="action-button" type="submit">Apply</button>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% else %}
+                    <li>No jobs available at this time.</li>
+                {% endfor %}
+            </ul>
+            <p><a class="secondary-link" href="/my_applications">View My Applications</a></p>
+        </section>
+    </div>
+    <footer class="page-footer">
+        <p>College Placement Management System</p>
+    </footer>
+</body>
+</html>

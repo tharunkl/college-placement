@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>My Applications</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="header-content">
+            <h1>My Applications</h1>
+            <nav>
+                <a href="/student_dashboard">Dashboard</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container dashboard-container">
+        <section class="panel jobs-panel">
+            <div class="panel-header">
+                <h2>Application Status</h2>
+            </div>
+            <ul class="job-list">
+                {% for application in applications %}
+                    <li>
+                        <div>
+                            <strong>{{ application[0] }}</strong>
+                            <p>{{ application[1] }}</p>
+                        </div>
+                        <span class="status-pill">{{ application[2] }}</span>
+                    </li>
+                {% else %}
+                    <li>No applications submitted yet.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+    <footer class="page-footer">
+        <p>College Placement Management System</p>
+    </footer>
+</body>
+</html>

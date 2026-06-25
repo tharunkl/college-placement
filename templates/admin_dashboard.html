@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="header-content">
+            <h1>Admin Dashboard</h1>
+            <nav>
+                <a href="/logout">Logout</a>
+                <a href="/">Home</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container dashboard-container">
+        <section class="panel admin-panel">
+            {% if message %}
+                <div class="message">{{ message }}</div>
+            {% endif %}
+            <div class="panel-header">
+                <h2>Add a New Job</h2>
+            </div>
+            <form method="post">
+                <div>
+                    <label>Job Title</label>
+                    <input type="text" name="title" required>
+                </div>
+                <div>
+                    <label>Company</label>
+                    <input type="text" name="company" required>
+                </div>
+                <button type="submit">Add Job</button>
+            </form>
+        </section>
+        <section class="panel jobs-panel">
+            <div class="panel-header">
+                <h2>Current Job Postings</h2>
+            </div>
+            <ul class="job-list">
+                {% for job in jobs %}
+                    <li>{{ job[1] }} - {{ job[2] }}</li>
+                {% else %}
+                    <li>No jobs posted yet.</li>
+                {% endfor %}
+            </ul>
+            <p><a class="secondary-link" href="/admin_applications">View All Applications</a></p>
+        </section>
+    </div>
+    <footer class="page-footer">
+        <p>College Placement Management System</p>
+    </footer>
+</body>
+</html>

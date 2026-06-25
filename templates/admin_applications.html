@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>All Applications</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="header-content">
+            <h1>All Applications</h1>
+            <nav>
+                <a href="/admin_dashboard">Dashboard</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container dashboard-container">
+        <section class="panel jobs-panel">
+            <div class="panel-header">
+                <h2>Applications</h2>
+            </div>
+            <ul class="job-list">
+                {% for application in applications %}
+                    <li>
+                        <div>
+                            <strong>{{ application[2] }}</strong>
+                            <p>{{ application[1] }} applied for {{ application[3] }}</p>
+                        </div>
+                        <div class="application-actions">
+                            <form method="post" action="/update_application/{{ application[0] }}">
+                                <select name="status">
+                                    <option value="Pending" {% if application[4] == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="Accepted" {% if application[4] == 'Accepted' %}selected{% endif %}>Accepted</option>
+                                    <option value="Rejected" {% if application[4] == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <button type="submit">Update</button>
+                            </form>
+                            <span class="status-pill">{{ application[4] }}</span>
+                        </div>
+                    </li>
+                {% else %}
+                    <li>No applications yet.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+    <footer class="page-footer">
+        <p>College Placement Management System</p>
+    </footer>
+</body>
+</html>
